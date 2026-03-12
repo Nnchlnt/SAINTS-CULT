@@ -1,0 +1,367 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SAINTS CULT | Clothing Brand</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:400,700&display=swap">
+  <style>
+    :root {
+      --red: #e3342f;
+      --blue: #3490dc;
+      --black: #171720;
+      --white: #fff;
+      --glass-bg: rgba(255,255,255,0.14);
+      --glass-border: rgba(52,144,220,0.23);
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html, body { background:var(--black); min-height:100%; }
+    body { font-family:'Poppins', Arial, sans-serif; color:var(--white);}
+    .navbar {
+      background:linear-gradient(90deg,var(--black) 85%,var(--blue) 100%);
+      display:flex; justify-content:space-between; align-items:center;
+      padding:1.1rem 2rem; position:sticky; top:0; z-index:40; box-shadow:0 3px 15px #1010323a;
+      backdrop-filter: blur(4px);
+      border-bottom:1px solid var(--glass-border);
+      animation: navfade 1s;
+    }
+    @keyframes navfade { from{transform:translateY(-60px);opacity:0.55;} to{transform:translateY(0);opacity:1;} }
+    .logo-img { height:60px; width:auto; }
+    .nav-links {list-style:none;display:flex;gap:1.5rem;}
+    .nav-links li a {
+      color:var(--white); text-decoration:none; font-size:1.1rem;
+      padding:.3rem .9rem; border-radius:15px; transition:background .24s, color .24s, box-shadow .22s;
+      outline:none;
+    }
+    .nav-links li a:hover, .nav-links li a:focus {
+      background:var(--glass-bg); color:var(--blue);
+      box-shadow:0 4px 16px var(--glass-border);
+      text-shadow: 2px 2px 32px var(--blue);
+    }
+    .nav-links li .active-link { color:var(--red); font-weight:bold; }
+    .menu-icon {display:none;font-size:2.4rem;color:var(--white);cursor:pointer;}
+    @media(max-width:700px){
+      .navbar{flex-direction:column;align-items:flex-start;}
+      .nav-links{flex-direction:column;gap:1rem;width:100%;display:none;}
+      .nav-links.active{display:flex;}
+      .menu-icon{display:block;}
+    }
+    .hero {
+      background:linear-gradient(165deg,var(--black) 90%,var(--red) 100%);
+      color:var(--white); min-height:48vh; display:flex; flex-direction:column; align-items:center;
+      justify-content:center;text-align:center; padding:2.2rem 1rem 1rem; border-bottom:2px solid var(--glass-border);
+      position:relative; overflow:hidden;
+    }
+    .hero-logo {margin-bottom:1.2rem;width:160px;max-width:90vw;animation:logoDrop 1.3s;}
+    @keyframes logoDrop { from{transform:translateY(-80px) scale(0.7);} to{transform:translateY(0) scale(1);} }
+    .hero-content h1 { font-size:2.7rem;margin-bottom:.8rem;font-weight:700;letter-spacing:3px;text-shadow:0 2px 32px var(--blue);}
+    .hero-content p {font-size:1.19rem;margin:.9rem 0 2.2rem;}
+    .btn-primary {
+      background:var(--blue);color:var(--white);border:none;padding:.7rem 2.1rem;border-radius:30px;
+      font-size:1.18rem;cursor:pointer;text-decoration:none;transition:background .2s, transform .2s;
+      outline:none;box-shadow:0 6px 13px var(--glass-border);
+      font-weight:600;letter-spacing:.5px;
+    }
+    .btn-primary:hover {background:var(--red);transform:scale(1.06);}
+    .about {
+      background:linear-gradient(100deg,var(--white) 80%,var(--blue) 100%);
+      color:var(--black); padding:2.7rem 1rem 2rem;text-align:center;box-shadow:0 8px 24px #23409015;
+      border-bottom:1.5px solid var(--glass-border);
+    }
+    .about h2 { font-size:2.1rem;margin-bottom:1.2rem;letter-spacing:2px;font-weight:700;color:var(--red);}
+    .about p {
+      font-size:1.12rem;max-width:700px;margin:auto;
+      background:var(--glass-bg);padding:1.2rem;border-radius:12px;box-shadow:0 4px 14px var(--glass-border);
+      border:1.2px solid var(--glass-border);
+    }
+    .shop { padding:2.2rem 1rem 2.8rem;background:var(--black);}
+    .shop h2 { color:var(--white); text-align:center; margin-bottom:2rem; font-size:2rem; letter-spacing:2px; }
+    .products {
+      display:grid;gap:2.6rem 3.4rem;justify-items:center;
+      grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+      padding-top:1.2rem;
+    }
+    .product-card {
+      background:var(--glass-bg); border-radius:20px; box-shadow:0 10px 32px #3490dc25;
+      width:100%; max-width:520px;
+      display:flex; flex-direction:column; align-items:center;
+      padding:1.7rem 1.2rem 2.6rem;border:3px solid var(--glass-border);
+      transition:box-shadow .28s,transform .18s,border .24s, background .28s;
+      position:relative;overflow:hidden;z-index:1;backdrop-filter:blur(6px);
+      margin-bottom:1rem;
+    }
+    .product-card:hover {
+      box-shadow:0 20px 40px #e3342f45;
+      transform:translateY(-18px) scale(1.048);
+      background:rgba(255,255,255,0.38);
+      border-color:var(--red);
+      z-index:3;
+    }
+    .product-card img {
+      width:100%;
+      max-width:390px;
+      height:auto;
+      max-height:420px;
+      object-fit:contain;
+      background:#fafafa;
+      border-radius:14px;
+      margin-bottom:.9rem;
+      border:3px solid var(--red);
+      box-shadow:0 6px 24px #0002;
+      transition:transform .22s,box-shadow .27s;
+      display:block;
+    }
+    .product-card:hover img { 
+      transform:scale(1.05) rotate(-1deg);
+      box-shadow:0 16px 40px var(--red);
+      background:#fff;
+    }
+    .product-card h3 { margin-bottom:.3rem; color:var(--black); font-size:1.4rem; font-weight:700;letter-spacing:.5px; }
+    .product-card p { color:#12121d;font-size:1.07rem;margin-bottom:.7rem;text-align:center; }
+    .product-card .price { font-weight:bold;color:var(--red);margin-bottom:1.1rem;font-size:1.26rem;}
+    .product-card .add-cart-btn {
+      background:linear-gradient(90deg,var(--blue) 41%,var(--red) 100%);
+      color:var(--white);border:none;padding:.8rem 2rem;border-radius:21px;cursor:pointer;outline:none;font-size:1.13rem;transition:background .18s,transform .17s;
+      margin-top:.6rem;font-weight:600;box-shadow:0 4px 10px #3490dc16;
+      letter-spacing:.7px;
+    }
+    .product-card .add-cart-btn:hover { background:linear-gradient(90deg,var(--red) 41%,var(--blue) 100%); transform:scale(1.09);}
+    .product-card::after {
+      content:''; position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;
+      background: linear-gradient(120deg,rgba(255,0,0,0.04) 40%,rgba(52,144,220,0.11) 60%);
+      opacity:.34;z-index:-1;
+    }
+    .contact {padding:2.3rem 1rem 2.7rem;background:var(--black);color:var(--white);text-align:center;}
+    .contact h2 { margin-bottom:2rem;font-size:2rem;letter-spacing:2px;}
+    .whatsapp-link {
+      display:inline-block;
+      background:linear-gradient(90deg,#25D366 70%,#128C7E 100%);
+      color:#fff;
+      padding:.7rem 2.2rem;
+      border-radius:24px;
+      font-size:1.18rem;
+      font-weight:600;
+      margin:1.5rem auto 0 auto;
+      text-decoration:none;
+      box-shadow:0 4px 14px #128C7E11;
+      transition:background .18s,transform .17s;
+      letter-spacing:.6px;
+    }
+    .whatsapp-link:hover {
+      background:linear-gradient(90deg,#128C7E 70%,#25D366 100%);
+      transform:scale(1.04);
+    }
+    .message { margin:.6rem 0;color:var(--red);min-height:22px;}
+    .cart-modal {
+      display:none; position:fixed;top:0;left:0;width:100vw;height:100vh;
+      background:rgba(23,23,32,0.77);justify-content:center;align-items:center;z-index:100;
+    }
+    .cart-content {
+      background:var(--white); color:var(--black); padding:2rem;border-radius:15px;min-width:340px; max-width:93vw;
+      box-shadow:0 8px 30px #3490dc31; position:relative; border:2px solid var(--glass-border);
+    }
+    .close {position:absolute;top:16px;right:26px;font-size:2rem;cursor:pointer;color:var(--red);}
+    #cart-items{margin:1rem 0;}
+    #cart-items li{margin-bottom:.6rem;}
+    #checkout-btn{margin-top:.5rem;}
+    footer {background:var(--black);color:var(--white);text-align:center;padding:1rem;font-size:1rem;margin-top:3rem;letter-spacing:.5px;}
+    @media(max-width:1100px){
+      .products{ grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); }
+      .product-card{ max-width:430px;}
+      .product-card img{ max-width:280px; max-height:280px;}
+    }
+    @media(max-width:700px){
+      .product-card{ max-width:96vw;}
+      .cart-content{ min-width:85vw; padding:1rem;}
+      .about p{font-size:1.035rem;}
+      .products{ grid-template-columns:1fr;}
+      .product-card img{ max-width:90vw; max-height:330px; height:auto; }
+    }
+    @media(max-width:430px){
+      .product-card{ max-width:99vw;}
+      .product-card img{ max-width:92vw; max-height:220px; height:auto; }
+    }
+    ::-webkit-scrollbar { width:6px; background:var(--glass-bg);}
+    ::-webkit-scrollbar-thumb { background:var(--blue);}
+    ::selection{background:var(--red);color:var(--white);}
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <img src="images/Saint Cult with angel and cross.png" alt="Saints Cult Logo" class="logo-img" style="height:60px;">
+    <ul class="nav-links">
+      <li><a href="#home" class="active-link">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#" id="cart-btn">Cart (<span id="cart-count">0</span>)</a></li>
+    </ul>
+    <div class="menu-icon" id="menu-icon">&#9776;</div>
+  </nav>
+  <section class="hero" id="home">
+    <img src="images/ChatGPT Image Mar 12, 2026, 04_19_39 PM.png" alt="Saints Cult Logo" class="hero-logo">
+    <div class="hero-content">
+      <h1>SAINTS CULT</h1>
+      <p>
+        <i>Live Legendary.</i>
+      </p>
+      <a href="#shop" class="btn-primary">Shop Now</a>
+    </div>
+  </section>
+  <section class="about" id="about">
+    <h2>Welcome to SAINT CULT</h2>
+    <p>
+     <b>SAINT CULT </b> more than a clothing brand — it is a movement. Built for individuals who refuse to follow the crowd, SAINT CULT represents strength, purpose, and identity.
+<p>
+Our designs combine powerful symbolism, bold street aesthetics, and premium quality materials to create clothing that stands out in every environment.
+</p>
+<p>Every piece is created for those who walk their own path, those who live with conviction, and those who believe greatness is not given — it is earned.
+</p>
+<p><b>Wear the symbol.
+Join the movement.
+Live Legendary.</b></p>
+    </p>
+    <h2>About SAINTS CULT</h2>
+    <p>
+     <b>SAINT CULT </b> founded with one vision — to create a brand that represents strength, identity, and purpose in modern streetwear culture.
+Inspired by symbolism, faith, rebellion, and urban fashion, SAINT CULT blends bold designs with premium craftsmanship to deliver clothing that speaks without words.
+
+The name represents a community of individuals who stand apart from the ordinary. A collective of thinkers, creators, and leaders who are not afraid to challenge norms and define their own legacy.
+
+    <p><b>SAINT CULT is not just fashion.</b></p>
+<p><b><i>It is identity.
+It is belief.
+It is a movement.</i></b></p>
+    </p>
+  </section>
+  <section class="shop" id="shop">
+    <h2>Featured Collection</h2>
+    <div class="products" id="products-container"></div>
+  </section>
+  <section class="contact" id="contact">
+    <h2>REACH US ON</h2>
+    <p style="font-size:1.15rem;margin-bottom:0.9rem;">
+      Send your name and message directly to us via WhatsApp.
+    </p>
+    <a class="whatsapp-link" href="https://wa.link/ym72py" target="_blank">
+      Message on WhatsApp
+    </a>
+  </section>
+  <div class="cart-modal" id="cart-modal">
+    <div class="cart-content">
+      <span class="close" id="close-cart">&times;</span>
+      <h3>Your Cart</h3>
+      <ul id="cart-items"></ul>
+      <p>Total: $<span id="cart-total">0</span></p>
+      <button id="checkout-btn" class="btn-primary">Checkout</button>
+      <div id="checkout-message"></div>
+    </div>
+  </div>
+  <footer>
+    <p>&copy; 2026 SAINTS CULT. All rights reserved.</p>
+  </footer>
+  <script>
+    // Product Data
+    const products = [
+      {
+        id: 1,
+        name: "SAINTS CULT",
+        description: "Premium Cult Wide Cropped.",
+        price: 150,
+        img: "images/SAINTS CULT.png"
+      },
+      {
+        id: 2,
+        name:"SAINTS FALLEN",
+        description: "Vibrant Fallen Saint Tee.",
+        price: 150,
+        img: "images/SAINTS FALLEN.png"
+      },
+      {
+        id: 3,
+        name: "SAINTS LEGION",
+        description: "Classic Cropped.",
+        price: 150,
+        img: "images/SAINTS LEGION.png"
+      },
+      {
+        id: 4,
+        name: "SAINTS REDEMPT",
+        description: "REDEMPTION FALLEN.",
+        price: 150,
+        img: "images/SAINT REDEMPT.png"
+      },
+    ];
+    // Render Products
+    const productsContainer = document.getElementById("products-container");
+    productsContainer.innerHTML = products.map(prod => `
+      <div class="product-card">
+        <img src="${prod.img}" alt="${prod.name}">
+        <h3>${prod.name}</h3>
+        <p>${prod.description}</p>
+        <div class="price">$${prod.price}</div>
+        <button class="add-cart-btn" data-id="${prod.id}">Add to Cart</button>
+      </div>
+    `).join('');
+    // Cart Logic
+    let cart = [];
+    const cartBtn = document.getElementById('cart-btn');
+    const cartModal = document.getElementById('cart-modal');
+    const cartItems = document.getElementById('cart-items');
+    const cartTotal = document.getElementById('cart-total');
+    const cartCount = document.getElementById('cart-count');
+    const closeCart = document.getElementById('close-cart');
+    const checkoutBtn = document.getElementById('checkout-btn');
+    const checkoutMessage = document.getElementById('checkout-message');
+    document.addEventListener('click', function(e){
+      if(e.target.classList.contains('add-cart-btn')){
+        const id = +e.target.dataset.id;
+        const prod = products.find(p=>p.id===id);
+        addToCart(prod);
+      }
+      if(e.target === cartBtn){
+        cartModal.style.display='flex';
+        renderCart();
+      }
+      if(e.target === closeCart){
+        cartModal.style.display='none';
+        checkoutMessage.textContent='';
+      }
+    });
+    function addToCart(prod){
+      const item = cart.find(p=>p.id===prod.id);
+      if(item) item.qty++;
+      else cart.push({...prod,qty:1});
+      renderCart();
+      cartCount.textContent = cart.reduce((sum,curr)=>sum+curr.qty,0);
+    }
+    function renderCart(){
+      cartItems.innerHTML = cart.length===0 ? '<li>Cart is empty</li>' :
+        cart.map(item=>`<li>${item.name} x${item.qty} - $${item.price*item.qty}
+        <button onclick="removeFromCart(${item.id})" style="margin-left:.8rem;background:#e3342f;color:#fff;border:none;border-radius:10px;">Remove</button></li>`).join('');
+      cartTotal.textContent = cart.reduce((sum,curr)=>sum+curr.price*curr.qty,0);
+      cartCount.textContent = cart.reduce((sum,curr)=>sum+curr.qty,0);
+    }
+    window.removeFromCart = function(id){
+      cart = cart.filter(item=>item.id!==id);
+      renderCart();
+      cartCount.textContent = cart.reduce((sum,curr)=>sum+curr.qty,0);
+    }
+    checkoutBtn.addEventListener('click',function(){
+      if(cart.length===0){
+        checkoutMessage.textContent="Cart is empty!";
+        return;
+      }
+      checkoutMessage.textContent="Checkout successful! (Demo - payment integration needed)";
+      cart = [];
+      renderCart();
+    });
+    // Mobile Nav Logic
+    const menuIcon = document.getElementById('menu-icon');
+    const navLinks = document.querySelector('.nav-links');
+    menuIcon.addEventListener('click',function(){
+      navLinks.classList.toggle('active');
+    });
+  </script>
+</body>
+</html>
